@@ -24,7 +24,7 @@ payBtn.addEventListener('click', async () => {
         const order = data.order;
 
         const keyResponse = await fetch('/get-key');
-        const keyData = keyResponse.json()
+        const keyData = await keyResponse.json()
 
         if (!response.ok) {
             throw new Error('Error occured in fetching key value');
@@ -33,7 +33,7 @@ payBtn.addEventListener('click', async () => {
 
         //Razorpay Checkout options
         const options = {
-            key: keyData.keyId,
+            key: keyData.key,
             amount: order.amount,
             currency: order.currency,
             name: 'My Store',

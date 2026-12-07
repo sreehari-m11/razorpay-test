@@ -52,7 +52,7 @@ app.post('/verify-payment', (req, res) => {
         }
 
         //generate signature using HMAC SHA256
-        const body = razorpay_order_id + '|' + razorpay_order_id;
+        const body = razorpay_order_id + '|' + razorpay_payment_id;
         const expectedSignature = crypto.createHmac(
             'sha256',
             process.env.RAZORPAY_KEY_SECRET
@@ -90,7 +90,7 @@ app.post('/verify-payment', (req, res) => {
 app.get('/get-key', (req, res) => {
     const razorpayKeyId = process.env.RAZORPAY_KEY_ID
     res.json({
-        keyId: razorpayKeyId
+        key: razorpayKeyId
     })
 })
 

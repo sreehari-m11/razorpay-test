@@ -87,6 +87,13 @@ app.post('/verify-payment', (req, res) => {
     }
 })
 
+app.get('/get-key', (req, res) => {
+    const razorpayKeyId = process.env.RAZORPAY_KEY_ID
+    res.json({
+        keyId: razorpayKeyId
+    })
+})
+
 app.listen(process.env.PORT, () => {
     console.log(`Server is running on http://localhost:${process.env.PORT}`)
 })
